@@ -20,51 +20,121 @@
     </script>
     <style>
         .modal-overlay { background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
-        .product-card:hover .product-img { transform: scale(1.05); }
-        .product-img { transition: transform 0.4s ease; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .product-img { transition: transform 0.5s ease; }
+        .product-card:hover .product-img { transform: scale(1.1); }
         html { scroll-behavior: smooth; }
+        
+        .bounce { animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+        
+        .thumbnail { cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+        .thumbnail.active { border-color: #ec4899; opacity: 1; }
+        .thumbnail:hover { opacity: 0.8; }
     </style>
 </head>
-<body class="bg-white text-gray-800 font-sans">
+<body class="bg-gray-50 text-gray-800 font-sans">
 
     <!-- Navigation -->
-    <nav class="bg-primary shadow-lg sticky top-0 z-40">
+    <nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
             <a href="#" class="flex items-center gap-2">
-                <img src="https://z-cdn-media.chatglm.cn/files/870b8887-df6c-4dce-bf6b-acb6d132c8f4.png?auth_key=1872682967-2b3b3d5104d3434f92d8148b5b9956d6-0-218ec69d9d595ff1acfd3f6d633f0564" alt="XeroBuy Logo" class="h-10 w-10 rounded-full object-cover border-2 border-white shadow">
-                <span class="text-xl font-bold text-white">Xero<span class="text-accent">Buy</span></span>
+                <img src="https://z-cdn-media.chatglm.cn/files/870b8887-df6c-4dce-bf6b-acb6d132c8f4.png?auth_key=1872682967-2b3b3d5104d3434f92d8148b5b9956d6-0-218ec69d9d595ff1acfd3f6d633f0564" alt="XeroBuy Logo" class="h-10 w-10 rounded-full object-cover shadow">
+                <span class="text-xl font-bold text-gray-800">Xero<span class="text-accent">Buy</span></span>
             </a>
             
             <div class="flex items-center gap-3">
-                <a href="tel:+8801731035808" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition flex items-center gap-2 shadow-lg">
+                <a href="tel:+8801731035808" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition flex items-center gap-2 shadow-sm">
                     <i class="fas fa-phone"></i> <span class="hidden sm:inline">01731035808</span>
                 </a>
-                <a href="https://wa.me/8801731035808" target="_blank" class="bg-green-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-green-600 transition flex items-center gap-2 shadow-lg">
-                    <i class="fab fa-whatsapp text-xl"></i> <span class="hidden sm:inline">Chat</span>
+                <a href="https://wa.me/8801731035808" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-green-600 transition flex items-center gap-2 shadow-sm">
+                    <i class="fab fa-whatsapp text-lg"></i> <span class="hidden sm:inline">Chat</span>
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-r from-primary to-gray-900 py-20 text-white">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+    <section class="bg-gradient-to-br from-primary to-gray-900 py-20 text-white">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
             <div class="md:w-1/2 text-center md:text-left">
-                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-                    Best Fashion <br><span class="text-accent">Collection</span>
+                <span class="bg-pink-500 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">New Collection</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mt-4 mb-4">
+                    Elevate Your Style <br><span class="text-accent">Best Prices in BD</span>
                 </h1>
-                <p class="text-gray-300 text-lg">Men, Women & Kids fashion at the best price. Cash on Delivery all over Bangladesh.</p>
+                <p class="text-gray-300 text-lg mb-8">Premium fashion for Men, Women & Kids. Cash on Delivery available nationwide.</p>
+                
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#products" onclick="heroFilter('men')" class="btn-gradient text-white px-6 py-3 rounded-full font-semibold inline-block shadow-lg">
+                        Shop Men <i class="fas fa-male ml-2"></i>
+                    </a>
+                    <a href="#products" onclick="heroFilter('women')" class="bg-white text-primary px-6 py-3 rounded-full font-semibold inline-block shadow-lg hover:bg-gray-100 transition">
+                        Shop Women <i class="fas fa-female ml-2"></i>
+                    </a>
+                    <a href="#products" onclick="heroFilter('kids')" class="bg-gray-700 text-white px-6 py-3 rounded-full font-semibold inline-block shadow-lg hover:bg-gray-600 transition">
+                        Shop Kids <i class="fas fa-child ml-2"></i>
+                    </a>
+                </div>
             </div>
             <div class="md:w-1/2 flex justify-center">
-                <img src="https://z-cdn-media.chatglm.cn/files/951504ac-4780-4731-87dc-33085d316a10.png?auth_key=1872684027-1f38806f3e3e47b8b271548471ec4645-0-93c640c3f12817efe855479f9f7e8691" alt="Fashion Collection" class="rounded-2xl shadow-2xl border-4 border-white/10 w-full max-w-md object-cover">
+                <img src="https://z-cdn-media.chatglm.cn/files/951504ac-4780-4731-87dc-33085d316a10.png?auth_key=1872684027-1f38806f3e3e47b8b271548471ec4645-0-93c640c3f12817efe855479f9f7e8691" alt="Fashion Collection" class="rounded-2xl shadow-2xl border-4 border-white/10 w-full max-w-md object-cover hover:scale-105 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-12 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="flex flex-col items-center p-4">
+                <i class="fas fa-truck text-3xl text-accent mb-3"></i>
+                <h4 class="font-bold text-gray-800">Fast Delivery</h4>
+            </div>
+            <div class="flex flex-col items-center p-4">
+                <i class="fas fa-money-bill-wave text-3xl text-green-500 mb-3"></i>
+                <h4 class="font-bold text-gray-800">Cash on Delivery</h4>
+            </div>
+            <div class="flex flex-col items-center p-4">
+                <i class="fas fa-shield-alt text-3xl text-blue-500 mb-3"></i>
+                <h4 class="font-bold text-gray-800">Secure Payment</h4>
+            </div>
+            <div class="flex flex-col items-center p-4">
+                <i class="fas fa-headset text-3xl text-orange-500 mb-3"></i>
+                <h4 class="font-bold text-gray-800">24/7 Support</h4>
             </div>
         </div>
     </section>
 
     <!-- Products Section -->
-    <section id="products" class="py-16 bg-gray-50">
+    <section id="products" class="py-16">
         <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center text-primary mb-10">Our Collection</h2>
+            <div class="flex flex-col items-center mb-10">
+                <h2 class="text-3xl font-bold text-primary text-center mb-6">Our Collection</h2>
+                
+                <div class="flex flex-wrap justify-center gap-3 mb-6" id="filter-buttons">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full bg-primary text-white font-medium shadow transition hover:bg-gray-800">All</button>
+                    <button onclick="filterProducts('men')" class="filter-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium transition hover:bg-gray-300">Men</button>
+                    <button onclick="filterProducts('women')" class="filter-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium transition hover:bg-gray-300">Women</button>
+                    <button onclick="filterProducts('kids')" class="filter-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium transition hover:bg-gray-300">Kids</button>
+                </div>
+
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="Search products..." class="w-full px-4 py-2 pl-10 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-accent shadow-sm">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
             
             <div id="product-container" class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <!-- Products loaded here -->
@@ -73,14 +143,14 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-primary text-white py-12">
+    <footer class="bg-gray-900 text-white py-12">
         <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
             <div>
                 <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
                     <img src="https://z-cdn-media.chatglm.cn/files/870b8887-df6c-4dce-bf6b-acb6d132c8f4.png?auth_key=1872682967-2b3b3d5104d3434f92d8148b5b9956d6-0-218ec69d9d595ff1acfd3f6d633f0564" alt="Logo" class="h-12 w-12 rounded-full border border-white/20">
                     <h3 class="text-xl font-bold">Xero<span class="text-accent">Buy</span></h3>
                 </div>
-                <p class="text-gray-400">Your trusted online fashion store.</p>
+                <p class="text-gray-400">Your trusted online fashion destination.</p>
             </div>
             <div>
                 <h4 class="font-bold mb-4 text-accent">Contact Info</h4>
@@ -98,32 +168,102 @@
                 </p>
             </div>
             <div>
-                <h4 class="font-bold mb-4 text-accent">Quick Links</h4>
+                <h4 class="font-bold mb-4 text-accent">Policies</h4>
                 <ul class="space-y-2 text-gray-300">
-                    <li><a href="#products" class="hover:text-white">Products</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
                     <li><a href="https://wa.me/8801731035808?text=Hi, I want to know about return policy" class="hover:text-white">Return Policy</a></li>
                 </ul>
             </div>
         </div>
-        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
             &copy; XeroBuy. All rights reserved.
         </div>
     </footer>
 
-    <!-- Order Modal -->
-    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+    <!-- Floating Buttons -->
+    <a href="#" class="fixed bottom-24 right-6 bg-gray-700 text-white p-3 rounded-full shadow-xl hover:bg-gray-800 transition z-50" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <a href="https://wa.me/8801731035808" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-xl hover:bg-green-600 transition z-50 bounce flex items-center gap-2">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Product Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl mx-4 overflow-hidden relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10 bg-white rounded-full p-1">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 p-6 bg-gray-50">
+                    <img id="mainImage" src="" alt="Product Image" class="w-full h-80 object-cover rounded-xl shadow-sm mb-4">
+                    <div id="thumbnailContainer" class="flex gap-2 justify-center">
+                        <!-- Thumbnails generated here -->
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 p-6">
+                    <h2 id="detailName" class="text-2xl font-bold text-primary mb-2">Product Name</h2>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span id="detailPrice" class="text-2xl font-bold text-accent">৳ 0</span>
+                        <span id="detailOldPrice" class="text-gray-400 line-through text-lg">৳ 0</span>
+                        <span class="bg-red-100 text-red-500 text-xs font-bold px-2 py-1 rounded">SALE</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-6">Premium quality fabric. 100% Cotton. Perfect fit for daily wear.</p>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Select Size:</label>
+                        <div class="flex gap-2" id="sizeOptions">
+                            <button type="button" onclick="selectSize('S')" class="size-btn border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-accent transition text-sm font-medium">S</button>
+                            <button type="button" onclick="selectSize('M')" class="size-btn border-2 border-accent bg-pink-50 text-accent px-4 py-2 rounded-lg hover:border-accent transition text-sm font-medium active">M</button>
+                            <button type="button" onclick="selectSize('L')" class="size-btn border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-accent transition text-sm font-medium">L</button>
+                            <button type="button" onclick="selectSize('XL')" class="size-btn border-2 border-gray-300 px-4 py-2 rounded-lg hover:border-accent transition text-sm font-medium">XL</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Quantity:</label>
+                        <input type="number" id="detailQuantity" value="1" min="1" class="w-24 border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Shipping:</label>
+                        <div class="flex gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer bg-gray-50 p-2 rounded-lg border hover:border-accent transition flex-1 justify-center">
+                                <input type="radio" name="detailShipping" value="60" checked class="mr-2 accent-pink-500"> 
+                                Inside Dhaka (৳ 60)
+                            </label>
+                            <label class="flex items-center cursor-pointer bg-gray-50 p-2 rounded-lg border hover:border-accent transition flex-1 justify-center">
+                                <input type="radio" name="detailShipping" value="120" class="mr-2 accent-pink-500"> 
+                                Outside (৳ 120)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="proceedToOrder()" class="w-full btn-gradient text-white py-3 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i> Proceed to Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-[60] hidden items-center justify-center modal-overlay">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden relative">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10">
                 <i class="fas fa-times text-xl"></i>
             </button>
             
             <div class="p-8">
-                <h3 class="text-2xl font-bold text-primary mb-1">Order Form</h3>
-                <p id="modalProductName" class="text-gray-500 mb-6">Product Name</p>
+                <h3 class="text-2xl font-bold text-primary mb-1">Customer Details</h3>
+                <p class="text-gray-500 text-sm mb-6">Fill in your details to complete the order.</p>
                 
-                <form id="orderForm" onsubmit="sendToWhatsApp(event)">
-                    <input type="hidden" id="productPrice">
-
+                <form id="orderForm" onsubmit="finalWhatsAppSend(event)">
+                    
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
                         <input type="text" id="customerName" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="Full Name">
@@ -134,32 +274,18 @@
                         <input type="tel" id="customerPhone" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="01XXXXXXXXX">
                     </div>
 
-                    <div class="mb-4">
+                    <div class="mb-6">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
                         <textarea id="customerAddress" required rows="2" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="House, Road, Area..."></textarea>
                     </div>
 
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Shipping Location</label>
-                        <div class="grid grid-cols-2 gap-3 text-sm">
-                            <label class="flex items-center cursor-pointer bg-gray-50 p-3 rounded-lg border hover:border-accent transition">
-                                <input type="radio" name="shipping" value="60" onchange="updateTotal()" checked class="mr-2 accent-pink-500"> 
-                                Inside Dhaka <br><span class="text-xs text-gray-500">(৳ 60)</span>
-                            </label>
-                            <label class="flex items-center cursor-pointer bg-gray-50 p-3 rounded-lg border hover:border-accent transition">
-                                <input type="radio" name="shipping" value="120" onchange="updateTotal()" class="mr-2 accent-pink-500"> 
-                                Outside Dhaka <br><span class="text-xs text-gray-500">(৳ 120)</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="bg-primary text-white p-4 rounded-lg mb-6 flex justify-between items-center">
-                        <span class="font-semibold">Total Amount:</span>
-                        <span id="totalPrice" class="text-2xl font-bold text-accent">৳ 0</span>
+                    <div class="bg-gray-100 p-4 rounded-lg mb-6 flex justify-between items-center">
+                        <span class="font-semibold text-gray-700">Total Amount:</span>
+                        <span id="finalTotalPrice" class="text-2xl font-bold text-accent">৳ 0</span>
                     </div>
 
                     <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg font-bold text-lg hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg">
-                        <i class="fab fa-whatsapp text-2xl"></i> Order via WhatsApp
+                        <i class="fab fa-whatsapp text-2xl"></i> Confirm Order
                     </button>
                 </form>
             </div>
@@ -170,116 +296,241 @@
     <script>
         const whatsappNumber = '8801731035808'; 
         
+        // ==============================
         // EDIT YOUR PRODUCTS HERE
+        // ==============================
         const products = [
             {
-                name: "Mens Premium Boxer",
-                price: 450,
-                image: "https://placehold.co/400x500/1e293b/white?text=Mens+Boxer"
+                name: "Men's Boxer Combo (3 Pcs)",
+                price: 350,
+                oldPrice: 450,
+                category: "men",
+                // Visible Boxer Image Link
+                images: [
+                    "https://z-cdn-media.chatglm.cn/files/53e80bce-19e2-4e54-a14a-59d5cc11d704.jpg?auth_key=1872710088-55276f70893c4e31ac3da2a5c8511045-0-44b5841de9beb96b1b07f68d064720e1",
+                    "https://placehold.co/400x500/333/white?text=Boxer+Back"
+                ]
             },
             {
                 name: "Cool T-Shirt",
                 price: 650,
-                image: "https://placehold.co/400x500/0f172a/white?text=T-Shirt"
+                oldPrice: 800,
+                category: "men",
+                images: [
+                    "https://placehold.co/400x500/0f172a/white?text=T-Shirt",
+                    "https://placehold.co/400x500/222/white?text=T-Shirt+Back"
+                ]
             },
             {
                 name: "Formal Shirt",
                 price: 1200,
-                image: "https://placehold.co/400x500/334155/white?text=Formal+Shirt"
+                oldPrice: 1500,
+                category: "men",
+                images: [
+                    "https://placehold.co/400x500/334155/white?text=Formal+Shirt"
+                ]
             },
             {
                 name: "Girls Stylish Frock",
                 price: 750,
-                image: "https://placehold.co/400x500/ec4899/white?text=Girls+Frock"
+                oldPrice: 950,
+                category: "kids",
+                images: [
+                    "https://placehold.co/400x500/ec4899/white?text=Girls+Frock"
+                ]
             },
             {
                 name: "Ladies Kurti",
                 price: 950,
-                image: "https://placehold.co/400x500/db2777/white?text=Ladies+Kurti"
+                oldPrice: 1200,
+                category: "women",
+                images: [
+                    "https://placehold.co/400x500/db2777/white?text=Ladies+Kurti"
+                ]
             },
             {
                 name: "Kids T-Shirt",
                 price: 350,
-                image: "https://placehold.co/400x500/f472b6/white?text=Kids+T-Shirt"
+                oldPrice: 450,
+                category: "kids",
+                images: [
+                    "https://placehold.co/400x500/f472b6/white?text=Kids+T-Shirt"
+                ]
             },
             {
                 name: "Polo T-Shirt",
                 price: 850,
-                image: "https://placehold.co/400x500/64748b/white?text=Polo+Shirt"
+                oldPrice: 1000,
+                category: "men",
+                images: [
+                    "https://placehold.co/400x500/64748b/white?text=Polo+Shirt"
+                ]
             },
             {
                 name: "Cotton Sharee",
                 price: 1500,
-                image: "https://placehold.co/400x500/be185d/white?text=Cotton+Sharee"
+                oldPrice: 1800,
+                category: "women",
+                images: [
+                    "https://placehold.co/400x500/be185d/white?text=Cotton+Sharee"
+                ]
             }
         ];
 
-        // System Code
-        let currentProduct = { name: '', price: 0 };
+        // ==============================
+        // SYSTEM CODE
+        // ==============================
+        let currentProduct = null;
+        let selectedSize = 'M';
         const container = document.getElementById('product-container');
         
-        // Loop to create product cards
-        products.forEach((product, index) => {
-            const card = `
-                <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition border border-gray-100 group">
-                    <div class="overflow-hidden relative bg-gray-100 flex justify-center items-center">
-                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover product-img">
-                    </div>
-                    <div class="p-4 text-center">
-                        <h3 class="font-bold text-gray-800 mb-2">${product.name}</h3>
-                        <p class="text-primary font-bold text-xl mb-3">৳ ${product.price.toLocaleString()}</p>
-                        <button onclick="orderProduct(${index})" class="w-full bg-primary text-white py-2.5 rounded-lg hover:bg-gray-800 transition text-sm font-semibold shadow-md active:scale-95">
-                            <i class="fab fa-whatsapp mr-1"></i> Order Now
-                        </button>
-                    </div>
-                </div>
-            `;
-            container.innerHTML += card;
-        });
+        function renderProducts(data) {
+            container.innerHTML = ''; 
+            if (data.length === 0) {
+                container.innerHTML = '<p class="col-span-4 text-center text-gray-500 py-8">No products found.</p>';
+                return;
+            }
 
-        // Function to handle button click
-        function orderProduct(index) {
-            const product = products[index];
-            openOrderModal(product.name, product.price);
+            data.forEach((product, index) => {
+                const mainImg = product.images[0];
+                const card = `
+                    <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 transition duration-300 relative">
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">Sale</span>
+                        
+                        <div class="overflow-hidden relative">
+                            <img src="${mainImg}" alt="${product.name}" class="w-full h-64 object-cover product-img">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-800 mb-1">${product.name}</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <p class="text-accent font-bold text-xl">৳ ${product.price.toLocaleString()}</p>
+                                <p class="text-gray-400 text-sm line-through">৳ ${product.oldPrice.toLocaleString()}</p>
+                            </div>
+                            <button onclick="openDetailModal(${index})" class="w-full btn-gradient text-white py-2.5 rounded-lg text-sm font-semibold shadow-sm active:scale-95">
+                                View Details & Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
         }
 
-        function openOrderModal(name, price) {
-            currentProduct = { name, price };
-            document.getElementById('modalProductName').innerText = name;
-            document.getElementById('productPrice').value = price;
+        function filterProducts(category) {
+            updateFilterButtons(category);
+            let filtered = (category === 'all') ? products : products.filter(p => p.category === category);
+            renderProducts(filtered);
+        }
+
+        function heroFilter(category) {
+            filterProducts(category);
+        }
+
+        function updateFilterButtons(activeCategory) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(activeCategory)) {
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    btn.classList.add('bg-primary', 'text-white', 'shadow');
+                } else {
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow');
+                }
+            });
+        }
+
+        function searchProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(input)));
+            updateFilterButtons('all');
+        }
+
+        function openDetailModal(index) {
+            currentProduct = products[index];
+            
+            document.getElementById('mainImage').src = currentProduct.images[0];
+            const thumbContainer = document.getElementById('thumbnailContainer');
+            thumbContainer.innerHTML = '';
+            
+            currentProduct.images.forEach((img, i) => {
+                thumbContainer.innerHTML += `<img src="${img}" onclick="changeImage('${img}')" class="w-16 h-16 object-cover rounded-lg thumbnail ${i === 0 ? 'active' : ''}">`;
+            });
+
+            document.getElementById('detailName').innerText = currentProduct.name;
+            document.getElementById('detailPrice').innerText = '৳ ' + currentProduct.price.toLocaleString();
+            document.getElementById('detailOldPrice').innerText = '৳ ' + currentProduct.oldPrice.toLocaleString();
+            
+            document.getElementById('detailQuantity').value = 1;
+            
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                if (thumb.src === src) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+        }
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                if (btn.innerText === size) {
+                    btn.classList.add('border-accent', 'bg-pink-50', 'text-accent');
+                    btn.classList.remove('border-gray-300');
+                } else {
+                    btn.classList.remove('border-accent', 'bg-pink-50', 'text-accent');
+                    btn.classList.add('border-gray-300');
+                }
+            });
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('flex');
+        }
+
+        function proceedToOrder() {
+            closeDetailModal();
+            
+            const qty = parseInt(document.getElementById('detailQuantity').value);
+            const shipping = parseInt(document.querySelector('input[name="detailShipping"]:checked').value);
+            const total = (currentProduct.price * qty) + shipping;
+            
+            document.getElementById('finalTotalPrice').innerText = '৳ ' + total.toLocaleString();
+            
             document.getElementById('orderModal').classList.remove('hidden');
             document.getElementById('orderModal').classList.add('flex');
-            updateTotal();
         }
 
-        function closeModal() {
+        function closeOrderModal() {
             document.getElementById('orderModal').classList.add('hidden');
             document.getElementById('orderModal').classList.remove('flex');
         }
 
-        function updateTotal() {
-            const shippingInput = document.querySelector('input[name="shipping"]:checked');
-            const shippingCost = parseInt(shippingInput.value);
-            const total = currentProduct.price + shippingCost;
-            document.getElementById('totalPrice').innerText = '৳ ' + total.toLocaleString();
-        }
-
-        function sendToWhatsApp(e) {
+        function finalWhatsAppSend(e) {
             e.preventDefault();
             
             const name = document.getElementById('customerName').value;
             const phone = document.getElementById('customerPhone').value;
             const address = document.getElementById('customerAddress').value;
-            const shippingInput = document.querySelector('input[name="shipping"]:checked');
+            const qty = document.getElementById('detailQuantity').value;
+            const shippingInput = document.querySelector('input[name="detailShipping"]:checked');
             const shippingCost = parseInt(shippingInput.value);
             const locationType = shippingCost === 60 ? "Inside Dhaka" : "Outside Dhaka";
             
-            const total = currentProduct.price + shippingCost;
+            const subtotal = currentProduct.price * qty;
+            const total = subtotal + shippingCost;
 
             const message = `*New Order - XeroBuy* 🛍️%0A
 ----------------------------%0A
 *Product:* ${currentProduct.name}%0A
 *Price:* ৳ ${currentProduct.price}%0A
+*Size:* ${selectedSize}%0A
+*Quantity:* ${qty}%0A
+*Subtotal:* ৳ ${subtotal}%0A
 *Shipping:* ${locationType} (৳ ${shippingCost})%0A
 ----------------------------%0A
 *Total:* ৳ ${total}%0A
@@ -294,6 +545,9 @@ _Please confirm this order._`;
             const url = `https://wa.me/${whatsappNumber}?text=${message}`;
             window.open(url, '_blank');
         }
+
+        renderProducts(products);
+
     </script>
 </body>
 </html>
