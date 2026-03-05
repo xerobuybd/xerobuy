@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XeroBuy - Premium Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal-overlay { background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .product-img { transition: transform 0.4s ease; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-primary shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <img src="https://z-cdn-media.chatglm.cn/files/870b8887-df6c-4dce-bf6b-acb6d132c8f4.png?auth_key=1872682967-2b3b3d5104d3434f92d8148b5b9956d6-0-218ec69d9d595ff1acfd3f6d633f0564" alt="XeroBuy Logo" class="h-10 w-10 rounded-full object-cover border-2 border-white shadow">
+                <span class="text-xl font-bold text-white">Xero<span class="text-accent">Buy</span></span>
+            </a>
+            
+            <div class="flex items-center gap-3">
+                <a href="tel:+8801731035808" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition flex items-center gap-2 shadow-lg">
+                    <i class="fas fa-phone"></i> <span class="hidden sm:inline">01731035808</span>
+                </a>
+                <a href="https://wa.me/8801731035808" target="_blank" class="bg-green-500 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-green-600 transition flex items-center gap-2 shadow-lg">
+                    <i class="fab fa-whatsapp text-xl"></i> <span class="hidden sm:inline">Chat</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-gray-900 py-20 text-white">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+            <div class="md:w-1/2 text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+                    Best Fashion <br><span class="text-accent">Collection</span>
+                </h1>
+                <p class="text-gray-300 text-lg">Men, Women & Kids fashion at the best price. Cash on Delivery all over Bangladesh.</p>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://z-cdn-media.chatglm.cn/files/951504ac-4780-4731-87dc-33085d316a10.png?auth_key=1872684027-1f38806f3e3e47b8b271548471ec4645-0-93c640c3f12817efe855479f9f7e8691" alt="Fashion Collection" class="rounded-2xl shadow-2xl border-4 border-white/10 w-full max-w-md object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-10">Our Collection</h2>
+            
+            <div id="product-container" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Products loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+                    <img src="https://z-cdn-media.chatglm.cn/files/870b8887-df6c-4dce-bf6b-acb6d132c8f4.png?auth_key=1872682967-2b3b3d5104d3434f92d8148b5b9956d6-0-218ec69d9d595ff1acfd3f6d633f0564" alt="Logo" class="h-12 w-12 rounded-full border border-white/20">
+                    <h3 class="text-xl font-bold">Xero<span class="text-accent">Buy</span></h3>
+                </div>
+                <p class="text-gray-400">Your trusted online fashion store.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-accent">Contact Info</h4>
+                <p class="mb-2 flex items-center gap-2 justify-center md:justify-start">
+                    <i class="fab fa-whatsapp text-green-400"></i> 
+                    <a href="https://wa.me/8801731035808" target="_blank" class="text-gray-300 hover:text-white">01731035808</a>
+                </p>
+                <p class="mb-2 flex items-center gap-2 justify-center md:justify-start">
+                    <i class="fas fa-phone text-blue-400"></i> 
+                    <a href="tel:+8801731035808" class="text-gray-300 hover:text-white">01731035808</a>
+                </p>
+                <p class="flex items-center gap-2 justify-center md:justify-start">
+                    <i class="fas fa-envelope text-red-400"></i> 
+                    <a href="mailto:xerobuybd@gmail.com" class="text-gray-300 hover:text-white">xerobuybd@gmail.com</a>
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-accent">Quick Links</h4>
+                <ul class="space-y-2 text-gray-300">
+                    <li><a href="#products" class="hover:text-white">Products</a></li>
+                    <li><a href="https://wa.me/8801731035808?text=Hi, I want to know about return policy" class="hover:text-white">Return Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; XeroBuy. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 z-10">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div class="p-8">
+                <h3 class="text-2xl font-bold text-primary mb-1">Order Form</h3>
+                <p id="modalProductName" class="text-gray-500 mb-6">Product Name</p>
+                
+                <form id="orderForm" onsubmit="sendToWhatsApp(event)">
+                    <input type="hidden" id="productPrice">
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                        <input type="text" id="customerName" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="Full Name">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+                        <input type="tel" id="customerPhone" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="01XXXXXXXXX">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Address</label>
+                        <textarea id="customerAddress" required rows="2" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-accent outline-none" placeholder="House, Road, Area..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Shipping Location</label>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center cursor-pointer bg-gray-50 p-3 rounded-lg border hover:border-accent transition">
+                                <input type="radio" name="shipping" value="60" onchange="updateTotal()" checked class="mr-2 accent-pink-500"> 
+                                Inside Dhaka <br><span class="text-xs text-gray-500">(৳ 60)</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer bg-gray-50 p-3 rounded-lg border hover:border-accent transition">
+                                <input type="radio" name="shipping" value="120" onchange="updateTotal()" class="mr-2 accent-pink-500"> 
+                                Outside Dhaka <br><span class="text-xs text-gray-500">(৳ 120)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary text-white p-4 rounded-lg mb-6 flex justify-between items-center">
+                        <span class="font-semibold">Total Amount:</span>
+                        <span id="totalPrice" class="text-2xl font-bold text-accent">৳ 0</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg font-bold text-lg hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i> Order via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Section -->
+    <script>
+        const whatsappNumber = '8801731035808'; 
+        
+        // EDIT YOUR PRODUCTS HERE
+        const products = [
+            {
+                name: "Mens Premium Boxer",
+                price: 450,
+                image: "https://placehold.co/400x500/1e293b/white?text=Mens+Boxer"
+            },
+            {
+                name: "Cool T-Shirt",
+                price: 650,
+                image: "https://placehold.co/400x500/0f172a/white?text=T-Shirt"
+            },
+            {
+                name: "Formal Shirt",
+                price: 1200,
+                image: "https://placehold.co/400x500/334155/white?text=Formal+Shirt"
+            },
+            {
+                name: "Girls Stylish Frock",
+                price: 750,
+                image: "https://placehold.co/400x500/ec4899/white?text=Girls+Frock"
+            },
+            {
+                name: "Ladies Kurti",
+                price: 950,
+                image: "https://placehold.co/400x500/db2777/white?text=Ladies+Kurti"
+            },
+            {
+                name: "Kids T-Shirt",
+                price: 350,
+                image: "https://placehold.co/400x500/f472b6/white?text=Kids+T-Shirt"
+            },
+            {
+                name: "Polo T-Shirt",
+                price: 850,
+                image: "https://placehold.co/400x500/64748b/white?text=Polo+Shirt"
+            },
+            {
+                name: "Cotton Sharee",
+                price: 1500,
+                image: "https://placehold.co/400x500/be185d/white?text=Cotton+Sharee"
+            }
+        ];
+
+        // System Code
+        let currentProduct = { name: '', price: 0 };
+        const container = document.getElementById('product-container');
+        
+        // Loop to create product cards
+        products.forEach((product, index) => {
+            const card = `
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition border border-gray-100 group">
+                    <div class="overflow-hidden relative bg-gray-100 flex justify-center items-center">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover product-img">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-gray-800 mb-2">${product.name}</h3>
+                        <p class="text-primary font-bold text-xl mb-3">৳ ${product.price.toLocaleString()}</p>
+                        <button onclick="orderProduct(${index})" class="w-full bg-primary text-white py-2.5 rounded-lg hover:bg-gray-800 transition text-sm font-semibold shadow-md active:scale-95">
+                            <i class="fab fa-whatsapp mr-1"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+
+        // Function to handle button click
+        function orderProduct(index) {
+            const product = products[index];
+            openOrderModal(product.name, product.price);
+        }
+
+        function openOrderModal(name, price) {
+            currentProduct = { name, price };
+            document.getElementById('modalProductName').innerText = name;
+            document.getElementById('productPrice').value = price;
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.getElementById('orderModal').classList.add('flex');
+            updateTotal();
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.getElementById('orderModal').classList.remove('flex');
+        }
+
+        function updateTotal() {
+            const shippingInput = document.querySelector('input[name="shipping"]:checked');
+            const shippingCost = parseInt(shippingInput.value);
+            const total = currentProduct.price + shippingCost;
+            document.getElementById('totalPrice').innerText = '৳ ' + total.toLocaleString();
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const shippingInput = document.querySelector('input[name="shipping"]:checked');
+            const shippingCost = parseInt(shippingInput.value);
+            const locationType = shippingCost === 60 ? "Inside Dhaka" : "Outside Dhaka";
+            
+            const total = currentProduct.price + shippingCost;
+
+            const message = `*New Order - XeroBuy* 🛍️%0A
+----------------------------%0A
+*Product:* ${currentProduct.name}%0A
+*Price:* ৳ ${currentProduct.price}%0A
+*Shipping:* ${locationType} (৳ ${shippingCost})%0A
+----------------------------%0A
+*Total:* ৳ ${total}%0A
+----------------------------%0A
+*Customer Info:*%0A
+*Name:* ${name}%0A
+*Phone:* ${phone}%0A
+*Address:* ${address}%0A
+----------------------------%0A
+_Please confirm this order._`;
+
+            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
